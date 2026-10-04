@@ -184,3 +184,11 @@
   width: 100%;
   height: 100%;
 }
+
+/* Detalhes em SVG que seguem a cor de destaque (a arte é escura nos dois modos, então usa --neon). */
+.neon-stroke {
+  stroke: var(--neon);
+}
+.neon-fill {
+  fill: var(--neon);
+}

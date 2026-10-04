@@ -11,6 +11,7 @@ import { initPointerEffects } from "./modules/pointer-effects.js";
 import { createCircuit } from "./modules/circuit.js";
 import { initScrollToTop } from "./modules/scroll-to-top.js";
 import { initProjectModal } from "./modules/project-modal.js";
+import { initThemeSwitcher } from "./modules/theme-switcher.js";
 
 import { initSmoothScroll } from "./animations/smooth-scroll.js";
 import { initNavAutoHide } from "./animations/nav.js";
@@ -36,6 +37,7 @@ function init() {
   const circuit = createCircuit();
   initScrollToTop();
   initProjectModal();
+  initThemeSwitcher();
 
   // 2) Mouse
   initPointerEffects();
@@ -62,6 +64,13 @@ function init() {
   initContactAnimation();
 
   addEventListener("load", () => ScrollTrigger.refresh());
+
+  // Trocou o tema: relê as cores que o GSAP guardou (manifesto do "Sobre").
+  let themeTimer;
+  addEventListener("themechange", () => {
+    clearTimeout(themeTimer);
+    themeTimer = setTimeout(() => ScrollTrigger.refresh(), 400);
+  });
 }
 
 init();

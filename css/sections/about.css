@@ -26,7 +26,7 @@
   gap: 1.1rem;
   margin-top: 2.5rem;
   max-width: 62ch;
-  color: #c9cdbf;
+  color: var(--soft);
 }
 .about-side {
   display: grid;

@@ -41,7 +41,7 @@
   width: 64px;
   height: 64px;
   margin: -32px 0 0 -32px;
-  background: rgba(212, 255, 42, 0.12);
+  background: color-mix(in srgb, var(--volt) 12%, transparent);
 }
 .cursor.is-view {
   width: 96px;

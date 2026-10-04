@@ -30,10 +30,16 @@
   width: 40px;
   height: 40px;
 }
+.brand .brand-a {
+  stroke: var(--volt);
+}
+.brand .brand-b {
+  stroke: var(--bone);
+}
 .nav-links {
   display: flex;
   gap: 0.3rem;
-  background: rgba(21, 25, 18, 0.72);
+  background: color-mix(in srgb, var(--ink-2) 72%, transparent);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--line);

@@ -28,9 +28,9 @@
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  background: rgba(139, 59, 234, 0.16);
-  color: #c9a6ff;
-  border: 1px solid rgba(139, 59, 234, 0.4);
+  background: color-mix(in srgb, var(--plum) 16%, transparent);
+  color: var(--plum-soft);
+  border: 1px solid color-mix(in srgb, var(--plum) 40%, transparent);
   padding: 0.45rem 0.9rem;
   border-radius: 999px;
   font-family: var(--f-mono);
@@ -40,7 +40,7 @@
   width: max-content;
 }
 .now p {
-  color: #c9cdbf;
+  color: var(--soft);
   max-width: 52ch;
 }
 .now-art {

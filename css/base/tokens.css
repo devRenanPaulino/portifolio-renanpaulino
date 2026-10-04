@@ -1,21 +1,75 @@
 /* Design tokens: cores, tipografia e espaçamento. Mude a identidade visual aqui. */
 /* Layout: noite de corrida em Interlagos — nomes gigantes, pista como linha do tempo, telemetria como dado */
+/*
+  Tema: dois eixos independentes, controlados pelo seletor do site (js/modules/theme-switcher.js).
+    · html[data-mode="light"]  → modo claro (sem o atributo = escuro, o padrão)
+    · html[data-accent]        → cor de destaque escolhida; define --a-l / --a-c / --a-h (oklch)
+  --volt  = cor de destaque sobre o fundo da página (no claro fica mais escura, para ter contraste)
+  --neon  = destaque sempre brilhante, para superfícies que são escuras nos dois modos (arte dos projetos)
+*/
 :root {
   --ink: #0d0f0b; /* asfalto */
   --ink-2: #151912; /* box */
   --ink-3: #1e2419;
   --line: #2b3324;
   --bone: #eef0e6; /* texto */
+  --soft: #c9cdbf; /* texto de parágrafo */
   --mute: #8a917f;
   --dim: #5d6553; /* texto ainda não revelado */
   --volt: #d4ff2a; /* neon do capacete */
+  --neon: #d4ff2a;
   --volt-ink: #101400;
   --plum: #8b3bea; /* Vivo */
+  --plum-soft: #c9a6ff;
   --red: #ff4d3d;
+  --ok: #5be37a;
+  --info: #6aa4ff;
+  --scrim: rgba(8, 10, 6, 0.78);
+  --shadow: rgba(0, 0, 0, 0.45);
+  --halo: rgba(0, 0, 0, 0.6);
+  /* acento padrão em oklch (equivale ao #d4ff2a); o seletor de cores troca estes três */
+  --a-l: 0.937;
+  --a-c: 0.217;
+  --a-h: 121.5;
   --f-display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
   --f-body: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --f-hand: "Permanent Marker", "Segoe Print", "Bradley Hand", cursive;
   --gutter: clamp(16px, 4vw, 56px);
   color-scheme: dark;
+}
+
+/* Modo claro: papel em vez de asfalto. */
+:root[data-mode="light"] {
+  --ink: #f3f2eb;
+  --ink-2: #eae9e0;
+  --ink-3: #dedcd0;
+  --line: #cbc9ba;
+  --bone: #14170f;
+  --soft: #3a4030;
+  --mute: #585e4d;
+  --dim: #8e9484;
+  --volt: #5f7a00; /* fallback sem oklch */
+  --volt-ink: #ffffff;
+  --plum: #7a2fd4;
+  --plum-soft: #6a22c0;
+  --red: #d93a2b;
+  --ok: #1f9d46;
+  --info: #2f6fe0;
+  --scrim: rgba(20, 24, 14, 0.55);
+  --shadow: rgba(40, 45, 30, 0.28);
+  --halo: rgba(243, 242, 235, 0.75);
+  color-scheme: light;
+}
+
+/* Acento personalizado. Escuro: nunca abaixo de L .72 (legível no asfalto).
+   Claro: nunca acima de L .52 (texto branco no botão e destaque legível no papel). */
+@supports (color: oklch(0 0 0)) {
+  :root[data-accent] {
+    --neon: oklch(max(var(--a-l), 0.72) var(--a-c) var(--a-h));
+    --volt: var(--neon);
+  }
+  :root[data-mode="light"] {
+    --volt: oklch(min(var(--a-l), 0.52) var(--a-c) var(--a-h));
+  }
 }

@@ -1,4 +1,4 @@
-import { $ } from "../utils/dom.js";
+import { $, cssVar } from "../utils/dom.js";
 import { prefersReducedMotion } from "../utils/env.js";
 
 const PLUM = "139,59,234";
@@ -6,6 +6,9 @@ const PLUM = "139,59,234";
 /** Ondas de sinal no card da Vivo. */
 export function initPulseCanvas(canvas = $("#pulse")) {
   const ctx = canvas.getContext("2d");
+  // O ponto central usa a cor do texto; relê só quando o tema muda (não a cada frame).
+  let dotColor = cssVar("--bone");
+  addEventListener("themechange", () => (dotColor = cssVar("--bone")));
   let width = 0;
   let height = 0;
 
@@ -40,7 +43,7 @@ export function initPulseCanvas(canvas = $("#pulse")) {
     ctx.fill();
     ctx.beginPath();
     ctx.arc(x, y, 4, 0, Math.PI * 2);
-    ctx.fillStyle = "#eef0e6";
+    ctx.fillStyle = dotColor;
     ctx.fill();
 
     if (!prefersReducedMotion) requestAnimationFrame(draw);

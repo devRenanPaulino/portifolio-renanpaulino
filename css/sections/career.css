@@ -39,7 +39,7 @@
   stroke-width: 5;
   stroke-linecap: round;
   stroke-linejoin: round;
-  filter: drop-shadow(0 0 8px rgba(212, 255, 42, 0.6));
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--volt) 60%, transparent));
 }
 .circuit .kerb {
   fill: none;
@@ -77,6 +77,15 @@
 }
 .circuit .finish rect {
   fill: var(--bone);
+}
+.circuit .car-body {
+  fill: var(--volt);
+}
+.circuit .car-glass {
+  fill: var(--volt-ink);
+}
+.circuit .car-halo {
+  stroke: var(--volt);
 }
 .circuit-hud {
   position: absolute;
@@ -140,7 +149,7 @@
   font-size: clamp(2.8rem, 6vw, 5.6rem);
 }
 .sector > p {
-  color: #c9cdbf;
+  color: var(--soft);
   max-width: 58ch;
 }
 .sector-cols {
