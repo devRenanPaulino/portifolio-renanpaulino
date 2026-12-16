@@ -60,7 +60,7 @@
   z-index: 0;
   overflow: hidden;
   border: 6px solid var(--volt);
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 30px 60px var(--shadow);
 }
 .hero-photo .disc img {
   display: block;
@@ -76,7 +76,7 @@
   width: 118%;
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 1px dashed rgba(212, 255, 42, 0.4);
+  border: 1px dashed color-mix(in srgb, var(--volt) 40%, transparent);
   transform: translateX(-50%);
   z-index: -1;
   animation: spin 40s linear infinite;
@@ -96,7 +96,7 @@
   font-size: clamp(2.2rem, 5vw, 4.4rem);
   transform: rotate(-12deg);
   line-height: 1;
-  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 4px 18px var(--halo);
 }
 .hero-meta {
   position: absolute;

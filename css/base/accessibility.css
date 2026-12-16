@@ -33,6 +33,10 @@
     --mute: #b4bba8;
     --line: #4a5540;
   }
+  :root[data-mode="light"] {
+    --mute: #3b4132;
+    --line: #8b8a7a;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   html {

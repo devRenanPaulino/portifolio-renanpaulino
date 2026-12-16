@@ -10,6 +10,10 @@
       content="Renan Paulino, Desenvolvedor Full Stack com foco em Front-End, em São Paulo. Estagiário na Telefônica Vivo e estudante de ADS na FIAP."
     />
 
+    <meta name="theme-color" content="#0d0f0b" />
+    <!-- Aplica o tema salvo antes do primeiro frame (evita piscar no modo claro). -->
+    <script src="js/theme-core.js"></script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -31,17 +35,25 @@
             <path
               d="M6 6 L14 14 L20 9 L26 14 L34 6 L33 22 L20 35 L7 22 Z"
               fill="none"
+              class="brand-a"
               stroke="#d4ff2a"
               stroke-width="2.4"
               stroke-linejoin="round"
             />
             <path
+              class="brand-b"
               d="M14 20 L18 22 M26 20 L22 22"
               stroke="#eef0e6"
               stroke-width="2.4"
               stroke-linecap="round"
             />
-            <path d="M17 28 L20 30 L23 28" fill="none" stroke="#eef0e6" stroke-width="2" />
+            <path
+              class="brand-b"
+              d="M17 28 L20 30 L23 28"
+              fill="none"
+              stroke="#eef0e6"
+              stroke-width="2"
+            />
           </svg>
           RP
         </a>
@@ -373,14 +385,14 @@
               <div class="card-art">
                 <div class="art a-arq">
                   <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
-                    <g fill="none" stroke="#d4ff2a" stroke-width="2" opacity=".85">
+                    <g class="neon-stroke" fill="none" stroke="#d4ff2a" stroke-width="2" opacity=".85">
                       <rect x="40" y="110" width="70" height="44" rx="6" />
                       <rect x="165" y="40" width="70" height="44" rx="6" />
                       <rect x="165" y="180" width="70" height="44" rx="6" />
                       <rect x="290" y="110" width="70" height="44" rx="6" />
                       <path d="M110 132 L165 62 M110 132 L165 202 M235 62 L290 132 M235 202 L290 132" />
                     </g>
-                    <g fill="#d4ff2a">
+                    <g class="neon-fill" fill="#d4ff2a">
                       <circle cx="200" cy="62" r="5" />
                       <circle cx="200" cy="202" r="5" />
                       <circle cx="75" cy="132" r="5" />
@@ -415,13 +427,13 @@
               <div class="card-art">
                 <div class="art a-mapa">
                   <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
-                    <g fill="none" stroke="#d4ff2a" opacity=".55">
+                    <g class="neon-stroke" fill="none" stroke="#d4ff2a" opacity=".55">
                       <path d="M-10 230 C80 180 140 260 220 200 S340 120 420 150" />
                       <path d="M-10 200 C80 150 140 230 220 170 S340 90 420 120" opacity=".7" />
                       <path d="M-10 170 C80 120 140 200 220 140 S340 60 420 90" opacity=".5" />
                       <path d="M-10 140 C80 90 140 170 220 110 S340 30 420 60" opacity=".35" />
                     </g>
-                    <g fill="#d4ff2a">
+                    <g class="neon-fill" fill="#d4ff2a">
                       <circle cx="60" cy="205" r="7" />
                       <circle cx="160" cy="215" r="7" />
                       <circle cx="250" cy="180" r="7" />
@@ -505,9 +517,17 @@
                 <text x="300" y="215">Junção</text>
                 <g id="markers"></g>
                 <g id="car">
-                  <rect x="-11" y="-6" width="22" height="12" rx="4" fill="#d4ff2a" />
-                  <rect x="2" y="-4" width="5" height="8" rx="1.5" fill="#101400" />
-                  <circle cx="0" cy="0" r="18" fill="none" stroke="#d4ff2a" stroke-opacity=".35" />
+                  <rect class="car-body" x="-11" y="-6" width="22" height="12" rx="4" fill="#d4ff2a" />
+                  <rect class="car-glass" x="2" y="-4" width="5" height="8" rx="1.5" fill="#101400" />
+                  <circle
+                    class="car-halo"
+                    cx="0"
+                    cy="0"
+                    r="18"
+                    fill="none"
+                    stroke="#d4ff2a"
+                    stroke-opacity=".35"
+                  />
                 </g>
               </svg>
               <div class="circuit-hud mono">
@@ -690,10 +710,10 @@
           </div>
           <div class="tele" id="tele"></div>
           <div class="legend mono">
-            <span><i style="background: #5be37a"></i>Base</span
+            <span><i style="background: var(--ok)"></i>Base</span
             ><span><i style="background: var(--volt)"></i>Confortável</span
             ><span><i style="background: var(--red)"></i>Domínio</span
-            ><span><i style="background: #6aa4ff"></i>Limite</span>
+            ><span><i style="background: var(--info)"></i>Limite</span>
           </div>
         </div>
       </section>
@@ -789,6 +809,53 @@
       <span>© 2026 Renan Paulino · Feito em São Paulo</span>
       <button class="top" id="toTop" type="button">Voltar ao grid ↑</button>
     </footer>
+
+    <div class="theme" id="theme" hidden>
+      <div class="theme-panel" id="themePanel" role="dialog" aria-labelledby="themeTitle" inert>
+        <div class="theme-head">
+          <div>
+            <span class="mono theme-kicker">Setup do carro</span>
+            <strong class="theme-title" id="themeTitle">Personalize o site</strong>
+          </div>
+          <button class="theme-close" id="themeClose" type="button" aria-label="Fechar">×</button>
+        </div>
+        <p class="theme-note">Opcional. A escolha fica salva só neste navegador.</p>
+
+        <div class="theme-group" role="group" aria-labelledby="themeModeLabel">
+          <span class="mono" id="themeModeLabel">Modo</span>
+          <div class="theme-modes" id="themeModes"></div>
+        </div>
+
+        <div class="theme-group" role="group" aria-labelledby="themeAccentLabel">
+          <span class="mono" id="themeAccentLabel">Cor de destaque</span>
+          <div class="theme-swatches" id="themeSwatches"></div>
+        </div>
+
+        <button class="theme-reset mono" id="themeReset" type="button">Voltar ao padrão</button>
+      </div>
+
+      <button
+        class="theme-fab"
+        id="themeFab"
+        type="button"
+        aria-label="Personalizar o site: tema e cores"
+        aria-expanded="false"
+        aria-controls="themePanel"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.4-.5-.7-.5-1.2 0-.9.7-1.6 1.7-1.6H16a5 5 0 0 0 5-5c0-4-4-7.3-9-7.3Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+          />
+          <circle cx="7.6" cy="11" r="1.3" fill="currentColor" />
+          <circle cx="10.4" cy="7.4" r="1.3" fill="currentColor" />
+          <circle cx="15" cy="7.4" r="1.3" fill="currentColor" />
+        </svg>
+      </button>
+    </div>
 
     <dialog class="pm" id="projectModal" aria-labelledby="pmTitle">
       <div class="pm-panel" data-lenis-prevent>

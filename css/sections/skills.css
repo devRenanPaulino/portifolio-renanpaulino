@@ -34,20 +34,20 @@
     box-shadow 0.25s;
 }
 .lights i.on.g {
-  background: #5be37a;
-  box-shadow: 0 0 8px rgba(91, 227, 122, 0.5);
+  background: var(--ok);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--ok) 50%, transparent);
 }
 .lights i.on.v {
   background: var(--volt);
-  box-shadow: 0 0 8px rgba(212, 255, 42, 0.5);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--volt) 50%, transparent);
 }
 .lights i.on.r {
   background: var(--red);
-  box-shadow: 0 0 8px rgba(255, 77, 61, 0.6);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--red) 60%, transparent);
 }
 .lights i.on.b {
-  background: #6aa4ff;
-  box-shadow: 0 0 8px rgba(106, 164, 255, 0.6);
+  background: var(--info);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--info) 60%, transparent);
 }
 .gauge .pct {
   font-family: var(--f-mono);

@@ -1,0 +1,46 @@
+<div class="theme" id="theme" hidden>
+  <div class="theme-panel" id="themePanel" role="dialog" aria-labelledby="themeTitle" inert>
+    <div class="theme-head">
+      <div>
+        <span class="mono theme-kicker">Setup do carro</span>
+        <strong class="theme-title" id="themeTitle">Personalize o site</strong>
+      </div>
+      <button class="theme-close" id="themeClose" type="button" aria-label="Fechar">×</button>
+    </div>
+    <p class="theme-note">Opcional. A escolha fica salva só neste navegador.</p>
+
+    <div class="theme-group" role="group" aria-labelledby="themeModeLabel">
+      <span class="mono" id="themeModeLabel">Modo</span>
+      <div class="theme-modes" id="themeModes"></div>
+    </div>
+
+    <div class="theme-group" role="group" aria-labelledby="themeAccentLabel">
+      <span class="mono" id="themeAccentLabel">Cor de destaque</span>
+      <div class="theme-swatches" id="themeSwatches"></div>
+    </div>
+
+    <button class="theme-reset mono" id="themeReset" type="button">Voltar ao padrão</button>
+  </div>
+
+  <button
+    class="theme-fab"
+    id="themeFab"
+    type="button"
+    aria-label="Personalizar o site: tema e cores"
+    aria-expanded="false"
+    aria-controls="themePanel"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.4-.5-.7-.5-1.2 0-.9.7-1.6 1.7-1.6H16a5 5 0 0 0 5-5c0-4-4-7.3-9-7.3Z"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linejoin="round"
+      />
+      <circle cx="7.6" cy="11" r="1.3" fill="currentColor" />
+      <circle cx="10.4" cy="7.4" r="1.3" fill="currentColor" />
+      <circle cx="15" cy="7.4" r="1.3" fill="currentColor" />
+    </svg>
+  </button>
+</div>

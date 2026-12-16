@@ -4,12 +4,24 @@ import { $, $$, cssVar } from "../utils/dom.js";
 export function initAboutAnimations(words) {
   const manifesto = $("#manifesto");
 
-  gsap.to(words, {
-    color: cssVar("--bone"),
-    stagger: 0.1,
-    ease: "none",
-    scrollTrigger: { trigger: manifesto, start: "top 80%", end: "bottom 45%", scrub: true },
-  });
+  // Cores em funções + invalidateOnRefresh: ao trocar o tema o site chama ScrollTrigger.refresh()
+  // (js/main.js) e o preenchimento passa a usar as cores do novo tema.
+  gsap.fromTo(
+    words,
+    { color: () => cssVar("--dim") },
+    {
+      color: () => cssVar("--bone"),
+      stagger: 0.1,
+      ease: "none",
+      scrollTrigger: {
+        trigger: manifesto,
+        start: "top 80%",
+        end: "bottom 45%",
+        scrub: true,
+        invalidateOnRefresh: true,
+      },
+    },
+  );
 
   ScrollTrigger.create({
     trigger: manifesto,
